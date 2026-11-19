@@ -1,4 +1,6 @@
+
 # importando clase Node
+
 from s02t0201_linked_list import Node
 
 
@@ -6,28 +8,35 @@ class SinglyLinkedList:
     # constructor
     def __init__(self):
         self.head = None
+        self.tail = None
+        self.size = 0
 
     # metodo de insercion
     def append(self, data):
         new_node = Node(data)
 
-        # si la lista esta vacia
-        # apuntamos el head al nuevo nodo
-        # que se creo
-        if not self.head:
-            self.head = new_node
-            return
+        #"si hay un Tail, em nuevo nodo"
+        #para 
+        if self.tail:
+            self.tail.next = new_node
+            self.tail = new_node
 
-        # si la lista no esta vacia, hay
-        # que recorrer el nodo hasta el final
-        # estableciendo el nodo actual
-        current_node = self.head
+        # si no hay tail
+        else:
+            self.tail = new_node
+            self.head = new_node  
+        # se incrementa size en 1
+        self.size += 1
 
-        while current_node.next:
-            current_node = current_node.next
 
-        # que hacemos ahora
-        current_node.next = new_node
+     
+# insertando en posicion intermedia
+#[A-->B-->C]
+#[0 1 2]
+#size= 3
+def append_at_location(self, data, index):
+    if index < 0 or index > self.size -1:
+        raise IndexError(f"Indice {index} fuera de rango")
 
 
 # 1 creo una funcion principal
@@ -45,7 +54,8 @@ def main():
     # recorrer la lista
     for value in my_list.head.iter():
         print(f"{value},", end="")
-    print()
+    print()    
+
 
 # evaluo el valor de __name__
 if __name__ == "__main__":
