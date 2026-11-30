@@ -27,8 +27,6 @@ class SinglyLinkedList:
             self.head = new_node  
         # se incrementa size en 1
         self.size += 1
-
-
      
 # insertando en posicion intermedia
 #[A-->B-->C]
@@ -50,7 +48,6 @@ def append_at_location(self, data, index):
             # Incremento en 1 el tamaño
             self.size += 1
 
-
     # Creando variables de control
     # para las inserciones inmediatas 
     current = self.head
@@ -70,10 +67,19 @@ def append_at_location(self, data, index):
         self.tail = new_node
         self.size += 1
         return
+    
+    # Si llega a una posicion intermedia
+    new_node.next = current
+    prev.next = new_node
+    self.size += 1
 
-    # Si llega a una posicion 
-    # intermedia
-    # 🚧 TODO: Pendiente de terminar 🚧
+def print_list(self):
+    current = self.head
+    while current:
+        print(current.data)
+        current = current.next
+
+
 
 # 1 creo una funcion principal
 def main():
@@ -82,16 +88,19 @@ def main():
     my_list = SinglyLinkedList()
 
     # agregando elementos a la lista
-    my_list.append(30)
-    my_list.append(59)
-    my_list.append(80)
-    my_list.append(100)
+    my_list.append("Strong bread flour")
+    my_list.append("Fresh baker´s yeast")
+    my_list.append("Sugar")
+    my_list.append("Eggs")
 
-    # recorrer la lista
-    for value in my_list.head.iter():
-        print(f"{value},", end="")
-    print()    
+    # Imprimiendo lista
+    my_list.print_list()
 
+    print("\n--- insertando dato intermedio---")
+
+    my_list.append_at_location("salt", 2)
+
+    my_list.print_list()
 
 # evaluo el valor de __name__
 if __name__ == "__main__":
